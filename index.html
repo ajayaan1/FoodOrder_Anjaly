@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TastyBites</title>
+  
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  
+  <style>
+  body {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+              url('Food.jpeg'); 
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+#home {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+              url('Food.jpeg'); 
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+    .navbar {
+      background: rgba(0,0,0,0.6); 
+      border: none;
+      position: fixed; 
+    }
+    .navbar-brand {
+      color: #ffcc00 !important;  
+      font-size: 50px;            
+      font-weight: bold;
+      font-family: 'Georgia', serif;
+    }
+    .navbar-nav>li>a {
+      color: #fff !important;
+      font-weight: bold;
+    }
+    .navbar-nav.navbar-right {
+  float: right !important;
+  margin-left: 1000px;
+}
+    .menu-section {
+      padding: 60px 20px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 10px;
+      margin-top: 50px;
+    }
+    .food-item img {
+      height: 200px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    footer {
+      text-align: center;
+      color: white;
+      background: rgba(0,0,0,0.7);
+      padding: 10px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+    header span {
+      font-size: 30px;
+      font-weight: bold;
+      color: white;
+      margin-left: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  
+ 
+  <nav class="navbar navbar-inverse">
+    <div class="container-fluid">
+      
+      <div class="navbar-header">
+        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#myNavbar">
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>
+          <span class="icon-bar"></span>                        
+        </button>
+        <a class="navbar-brand" href="#">TastyBites</a>
+      </div>
+
+     
+      <div class="collapse navbar-collapse" id="myNavbar">
+        <ul class="nav navbar-nav">
+          <li><a href="#home">HOME</a></li>
+          <li><a href="#menu">MENU</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+        <ul class="nav navbar-nav navbar-right">
+            <li><a href="#cart">CART 🛒</a></li>
+          </ul>
+      </div>
+    </div>
+  </nav>
+
+  
+ 
+
+ <!-- Home Section -->
+ <div id="home" class="container"
+ style="height:100vh; display:flex; align-items:center; justify-content:center;">
+ <h1 style="color:white; text-align:center; font-size:48px;">
+   Welcome to TastyBites 🍴
+ </h1>
+</div>
+
+<!-- Menu Section -->
+<div id="menu" class="container menu-section">
+    <h2 style="text-align:center; margin-bottom:30px;">The Menu</h2>
+    <div class="row">
+      <div class="col-sm-4 food-item text-center">
+        <img src="burger.jpeg" alt="Burger" class="img-responsive center-block">
+        <h4>Burger - ₹120</h4>
+        <button class="btn btn-success add-to-cart" data-name="Burger" data-price="120">Add to Cart</button>
+      </div>
+      <div class="col-sm-4 food-item text-center">
+        <img src="pizza.jpeg" alt="Pizza" class="img-responsive center-block">
+        <h4>Pizza - ₹250</h4>
+        <button class="btn btn-success add-to-cart" data-name="Pizza" data-price="250">Add to Cart</button>
+      </div>
+      <div class="col-sm-4 food-item text-center">
+        <img src="pasta.jpeg" alt="Pasta" class="img-responsive center-block">
+        <h4>Pasta - ₹180</h4>
+        <button class="btn btn-success add-to-cart" data-name="Pasta" data-price="180">Add to Cart</button>
+      </div>      
+</div>
+</div>
+
+
+  
+  <div id="cart" class="container">
+    <h2 style="text-align:center;">Your Cart 🛒</h2>
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price (₹)</th>
+          <th>Quantity</th>
+          <th>Total (₹)</th>
+        </tr>
+      </thead>
+      <tbody id="cart-items">
+        <tr>
+          <td colspan="4" style="text-align:center;">No items added yet.</td>
+        </tr>
+      </tbody>
+    </table>
+    <h3 style="text-align:right;">Grand Total: ₹<span id="grand-total">0</span></h3>
+  </div>
+
+  <div style="text-align:right; max-width:400px; margin:20px auto 0 auto;">
+    <button id="proceed-checkout" class="btn btn-success btn-lg" style="width:100%;">Proceed to Checkout</button>
+</div>
+
+  <!-- Checkout Section -->
+<div id="checkout" class="container menu-section" style="display:none;">
+    <h2 style="text-align:center;">Checkout</h2>
+    <form id="checkout-form">
+      <div class="form-group">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" class="form-control" required>
+      </div>
+      <div class="form-group">
+        <label for="address">Delivery Address:</label>
+        <textarea id="address" class="form-control" required></textarea>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number:</label>
+        <input type="tel" id="phone" class="form-control" required>
+      </div>
+      <h3>Payment Options</h3>
+      <div class="form-group">
+        <label><input type="radio" name="payment" value="Cash on Delivery" checked> Cash on Delivery</label><br>
+        <label><input type="radio" name="payment" value="UPI"> UPI</label><br>
+        <label><input type="radio" name="payment" value="Credit/Debit Card"> Credit/Debit Card</label>
+      </div>
+      <button type="submit" class="btn btn-primary btn-lg">Place Order</button>
+    </form>
+  </div>
+  
+ <!-- About Section -->
+ <div id="about" class="container menu-section">
+    <h2 style="text-align:center;">About Us</h2>
+    <p style="text-align:center;">
+    Welcome to <strong>TastyBites</strong>! We are passionate about bringing you 
+    fresh, delicious meals made with love and the finest ingredients. 🍔🍕🍝  
+    <p style="text-align:center;"> 
+        We are committed to quality, freshness, and fast service. Every meal is 
+        prepared daily, using locally sourced ingredients whenever possible. Our 
+        mission is to make every dining moment joyful, whether you dine in, take away, 
+        or order online.
+      </p>
+      <p style="text-align:center;">
+        Join the <strong>TastyBites</strong> family today and experience the taste of love 
+        in every bite!
+      </p>
+</div>
+
+  <!-- Contact Section -->
+  <div id="contact" class="container menu-section">
+    <h2 style="text-align:center;">Contact Us</h2>
+    <p style="text-align:center;">📍 Location: Kochi, Kerala<br>📞 Phone: +91 98765 43210</p>
+  
+</div>
+
+
+
+
+  </body>
+  <footer>
+    <p>&copy; 2025 Anjaly Ajayan. All Rights Reserved.</p>
+  </footer>
+
+
+  <script src="index.js"></script>
+
+</body>
+</html>
